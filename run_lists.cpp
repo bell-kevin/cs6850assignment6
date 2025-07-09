@@ -1,9 +1,34 @@
 // Utility program to benchmark linked list implementations (AGPLv3)
 #include <algorithm>
+#include <cstdio>
 #include <iostream>
+#include <regex>
 #include <string>
 #include <vector>
-#include "list_impl.hpp"
+#include <limits>
+
+// helper that runs the external `list` binary and returns the elapsed time
+double run_program(const std::string& mode, int threads) {
+    std::string cmd = "./list " + mode + " " + std::to_string(threads) + " 2>&1";
+    FILE* pipe = popen(cmd.c_str(), "r");
+    if (!pipe) {
+        std::cerr << "Failed to run: " << cmd << std::endl;
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+    std::string output;
+    char buf[256];
+    while (fgets(buf, sizeof(buf), pipe)) {
+        std::cout << buf;        // forward output to stdout
+        output += buf;
+    }
+    pclose(pipe);
+    std::regex r("Elapsed.*: ([0-9.]+)s");
+    std::smatch m;
+    if (std::regex_search(output, m, r)) {
+        return std::stod(m[1]);
+    }
+    return std::numeric_limits<double>::quiet_NaN();
+}
 
 int main(int argc, char* argv[]) {
     int max_threads = 64;
@@ -24,14 +49,14 @@ int main(int argc, char* argv[]) {
     std::vector<std::pair<int, double>> mutex_times;
     for (int t : thread_counts) {
         std::cout << "Running list mutex with " << t << " threads" << std::endl;
-        double sec = run_list<SortedList>("mutex", t);
+        double sec = run_program("mutex", t);
         mutex_times.push_back({t, sec});
     }
 
     std::vector<std::pair<int, double>> lockfree_times;
     for (int t : thread_counts) {
         std::cout << "Running list lockfree with " << t << " threads" << std::endl;
-        double sec = run_list<LockFreeList>("lock-free", t);
+        double sec = run_program("lockfree", t);
         lockfree_times.push_back({t, sec});
     }
 
