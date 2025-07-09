@@ -2,6 +2,12 @@
 
 # 
 
+kb24850@morpheus:~/cs6850-sum25$ g++ -std=c++17 -O2 concurrentLinkedListMutex.cpp -o list_mutex
+
+kb24850@morpheus:~/cs6850-sum25$ g++ -std=c++17 -O2 concurrentLinkedListLockFree.cpp -o list_lockfree
+
+kb24850@morpheus:~/cs6850-sum25$ python3 run_lists.py --max_threads 64
+
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
 
