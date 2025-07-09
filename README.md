@@ -2,7 +2,31 @@
 
 # 
 
+## Building
 
+This project uses a single C++ program that implements both the mutex and
+lock‑free versions of the linked list.  Compile it with `g++`:
+
+```bash
+g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
+```
+
+
+
+The benchmark driver from `run_lists.cpp` is now compiled into the `list`
+program itself. Run it with the `--driver` option and an optional
+`--max_threads` argument to automatically test a range of thread counts.
+
+
+## Running
+
+To execute the benchmark across multiple thread counts without compiling
+another program, pass the `--max_threads` option:
+
+
+```bash
+./list --max_threads 64
+```
 
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
@@ -27,46 +51,6 @@ code in Copilot.
 ![Logo of the GiveUpGitHub campaign](https://sfconservancy.org/img/GiveUpGitHub.png)
 
 
-## Building
 
-This project uses a single C++ program that implements both the mutex and
-lock‑free versions of the linked list.  Compile it with `g++`:
-
-```bash
-g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
-```
-
-
-
-The benchmark driver from `run_lists.cpp` is now compiled into the `list`
-program itself. Run it with the `--driver` option and an optional
-`--max_threads` argument to automatically test a range of thread counts.
-
-
-## Running
-
-Run the program directly by specifying the implementation (`mutex` or
-`lockfree`) and the number of threads to use:
-
-```bash
-./list mutex 4
-./list lockfree 4
-```
-
-To run the integrated benchmark driver instead, simply pass `--driver` and any
-optional arguments:
-
-```bash
-./list --driver --max_threads 64
-```
-
-
-To execute the benchmark across multiple thread counts without compiling
-another program, pass the `--max_threads` option:
-
-
-```bash
-./list --max_threads 64
-```
 
 <p align="right"><a href="#readme-top">back to top</a></p>
