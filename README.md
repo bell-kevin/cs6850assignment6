@@ -36,30 +36,22 @@ lock‑free versions of the linked list.  Compile it with `g++`:
 g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
 ```
 
-You can also build the C++ benchmark driver that automatically runs several
-thread counts:
-
-```bash
-g++ -std=c++17 -O2 run_lists.cpp -o run_lists
-```
 
 ## Running
 
-Run the list program directly by specifying the implementation (either
-`mutex` or `lockfree`) and the number of threads to use:
+Run the program directly by specifying the implementation (`mutex` or
+`lockfree`) and the number of threads to use:
 
 ```bash
 ./list mutex 4
 ./list lockfree 4
 ```
 
-To execute the benchmark across multiple thread counts, use the Python helper
-script or the compiled C++ driver:
+To execute the benchmark across multiple thread counts without compiling
+another program, pass the `--max_threads` option:
 
 ```bash
-python3 run_lists.py --max_threads 64
-# or
-./run_lists --max_threads 64
+./list --max_threads 64
 ```
 
 <p align="right"><a href="#readme-top">back to top</a></p>
