@@ -1,43 +1,9 @@
 // Utility program to benchmark linked list implementations (AGPLv3)
-#include <cstdio>
-#include <cstdlib>
-#include <iostream>
-#include <regex>
-#include <string>
-#include <limits>
-#include <vector>
 #include <algorithm>
-
-void compile_programs() {
-    const char* cmd = "g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list";
-    int ret = std::system(cmd);
-    if (ret != 0) {
-        std::cerr << "Compilation failed" << std::endl;
-        std::exit(1);
-    }
-}
-
-double run_program(const std::string& mode, int threads) {
-    std::string cmd = "./list " + mode + " " + std::to_string(threads);
-    FILE* pipe = popen(cmd.c_str(), "r");
-    if (!pipe) {
-        std::cerr << "Failed to run " << cmd << std::endl;
-        return std::numeric_limits<double>::quiet_NaN();
-    }
-    std::string output;
-    char buffer[256];
-    while (fgets(buffer, sizeof(buffer), pipe)) {
-        std::cout << buffer;
-        output += buffer;
-    }
-    pclose(pipe);
-    std::regex re("Elapsed.*: ([0-9.]+)s");
-    std::smatch m;
-    if (std::regex_search(output, m, re)) {
-        return std::stod(m[1]);
-    }
-    return std::numeric_limits<double>::quiet_NaN();
-}
+#include <iostream>
+#include <string>
+#include <vector>
+#include "list_impl.hpp"
 
 int main(int argc, char* argv[]) {
     int max_threads = 64;
@@ -51,8 +17,6 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    compile_programs();
-
     std::vector<int> thread_counts{1, 2, 4, 8, 16, 32, 64};
     thread_counts.erase(std::remove_if(thread_counts.begin(), thread_counts.end(), [max_threads](int t){ return t > max_threads; }),
                         thread_counts.end());
@@ -60,14 +24,14 @@ int main(int argc, char* argv[]) {
     std::vector<std::pair<int, double>> mutex_times;
     for (int t : thread_counts) {
         std::cout << "Running list mutex with " << t << " threads" << std::endl;
-        double sec = run_program("mutex", t);
+        double sec = run_list<SortedList>("mutex", t);
         mutex_times.push_back({t, sec});
     }
 
     std::vector<std::pair<int, double>> lockfree_times;
     for (int t : thread_counts) {
         std::cout << "Running list lockfree with " << t << " threads" << std::endl;
-        double sec = run_program("lockfree", t);
+        double sec = run_list<LockFreeList>("lock-free", t);
         lockfree_times.push_back({t, sec});
     }
 
