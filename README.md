@@ -13,11 +13,6 @@ g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
 
 
 
-The benchmark driver from `run_lists.cpp` is now compiled into the `list`
-program itself. Run it with the `--driver` option and an optional
-`--max_threads` argument to automatically test a range of thread counts.
-
-
 ## Running
 
 To execute the benchmark across multiple thread counts without compiling
