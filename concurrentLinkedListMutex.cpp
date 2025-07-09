@@ -10,9 +10,14 @@
 #include <chrono>
 #include <iostream>
 #include <atomic>
+#include <mutex>
+#include <limits>
 
 class SortedList {
 public:
+    // iterator type alias for readability
+    using Iterator = std::forward_list<int>::iterator;
+
     void insert(int x) {
         std::unique_lock lock(mutex_);
         auto it = std::begin(list_);
@@ -47,15 +52,18 @@ public:
 
 private:
     // helper to get iterator to element before `it`
-    auto prev(std::forward_list<int>::iterator it) {
-        auto p = list_.before_begin();
-        for (; std::next(p) != it; ++p) {}
-        return p;
-    }
+    Iterator prev(Iterator it);
 
     mutable std::shared_mutex mutex_;
     std::forward_list<int> list_ = { std::numeric_limits<int>::min(), std::numeric_limits<int>::max() };
 };
+
+// definition of helper that finds the iterator preceding `it`
+inline SortedList::Iterator SortedList::prev(Iterator it) {
+    auto p = list_.before_begin();
+    for (; std::next(p) != it; ++p) {}
+    return p;
+}
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
