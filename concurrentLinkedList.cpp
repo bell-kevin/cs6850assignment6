@@ -93,6 +93,15 @@ public:
         head->next.store(tail, std::memory_order_relaxed);
     }
 
+    ~LockFreeList() {
+        Node* curr = head;
+        while (curr) {
+            Node* next = getUnmarked(curr->next.load());
+            delete curr;
+            curr = next;
+        }
+    }
+
     bool contains(int x) {
         Node* curr = head;
         while (curr->key < x) {
