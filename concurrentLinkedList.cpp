@@ -1,3 +1,10 @@
+// concurrentLinkedList.cpp
+// Provides two list implementations (mutex-based and lock-free)
+// Use command-line options to choose which to run:
+//   ./list mutex <threads>    - run with locks
+//   ./list lockfree <threads> - run lock-free
+//   ./list --max_threads N    - benchmark both across up to N threads
+
 #include <algorithm>
 #include <cstdio>
 #include <iostream>
