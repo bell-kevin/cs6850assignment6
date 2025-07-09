@@ -31,13 +31,13 @@ Table~\ref{tab:results} summarizes the observed run times.
     \toprule
     \textbf{Threads} & \textbf{Mutex (s)} & \textbf{Lock-Free (s)} \\
     \midrule
-     1  & 0.0163206 & 0.0241194 \\
-     2  & 0.0765893 & 0.0200434 \\
-     4  & 0.196319  & 0.0266156 \\
-     8  & 0.216378  & 0.0221369 \\
-    16  & 0.247312  & 0.018336  \\
-    32  & 0.215996  & 0.0169568 \\
-    64  & 0.245324  & 0.0119104 \\
+     1  & 0.0180231 & 0.0248158 \\
+     2  & 0.0832021 & 0.0205869 \\
+     4  & 0.160058  & 0.0261432 \\
+     8  & 0.233165  & 0.023053 \\
+    16  & 0.23502   & 0.0188336 \\
+    32  & 0.229182  & 0.0162096 \\
+    64  & 0.25011   & 0.0122009 \\
     \bottomrule
   \end{tabular}
   \caption{Wall-clock times for blocking vs.\ lock-free linked lists.}
@@ -45,7 +45,7 @@ Table~\ref{tab:results} summarizes the observed run times.
 \end{table}
 
 \section{Discussion}
-The mutex-based version exhibits increasing contention as thread count rises, peaking at 64 threads with 0.245\,s. In contrast, the lock-free list scales more gracefully: its worst time is only 0.0266\,s (4 threads), and it improves slightly at higher thread counts. This behavior illustrates that lock-free algorithms can exploit greater parallelism by avoiding global locks, especially under read-heavy workloads.
+The mutex-based version exhibits increasing contention as thread count rises, peaking at 64 threads with 0.250\,s. In contrast, the lock-free list scales more gracefully: its worst time is only 0.0261\,s (4 threads), and it improves slightly at higher thread counts. This behavior illustrates that lock-free algorithms can exploit greater parallelism by avoiding global locks, especially under read-heavy workloads.
 
 \section{Conclusion}
 Under the tested workload, the lock-free implementation outperforms the blocking version for thread counts above two. While mutexes are simpler to reason about, non-blocking designs like Harris's linked list deliver superior scalability in multi-core environments.
