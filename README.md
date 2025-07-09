@@ -37,7 +37,8 @@ g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
 ```
 
 You can also build the C++ benchmark driver that automatically runs several
-thread counts:
+thread counts. This driver expects the `list` executable to already exist, so
+compile `concurrentLinkedList.cpp` first:
 
 ```bash
 g++ -std=c++17 -O2 run_lists.cpp -o run_lists
@@ -54,7 +55,7 @@ Run the list program directly by specifying the implementation (either
 ```
 
 To execute the benchmark across multiple thread counts, use the Python helper
-script or the compiled C++ driver:
+script or the compiled C++ driver (which invokes the `list` binary):
 
 ```bash
 python3 run_lists.py --max_threads 64
