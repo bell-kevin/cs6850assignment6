@@ -37,6 +37,15 @@ g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
 ```
 
 
+You can also build the C++ benchmark driver that automatically runs several
+thread counts. This driver expects the `list` executable to already exist, so
+compile `concurrentLinkedList.cpp` first:
+
+```bash
+g++ -std=c++17 -O2 run_lists.cpp -o run_lists
+```
+
+
 ## Running
 
 Run the program directly by specifying the implementation (`mutex` or
@@ -47,8 +56,10 @@ Run the program directly by specifying the implementation (`mutex` or
 ./list lockfree 4
 ```
 
+
 To execute the benchmark across multiple thread counts without compiling
 another program, pass the `--max_threads` option:
+
 
 ```bash
 ./list --max_threads 64
