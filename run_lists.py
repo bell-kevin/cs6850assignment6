@@ -26,14 +26,18 @@ def main():
 
     compile_programs()
 
+    # Only benchmark the specified powers of two up to max_threads
+    thread_counts = [1, 2, 4, 8, 16, 32, 64]
+    thread_counts = [t for t in thread_counts if t <= args.max_threads]
+
     mutex_times = []
-    for i in range(1, args.max_threads + 1):
+    for i in thread_counts:
         print(f"Running list_mutex with {i} threads")
         t = run_program("list_mutex", i)
         mutex_times.append((i, t))
 
     lockfree_times = []
-    for i in range(1, args.max_threads + 1):
+    for i in thread_counts:
         print(f"Running list_lockfree with {i} threads")
         t = run_program("list_lockfree", i)
         lockfree_times.append((i, t))
