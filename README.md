@@ -26,4 +26,40 @@ code in Copilot.
 
 ![Logo of the GiveUpGitHub campaign](https://sfconservancy.org/img/GiveUpGitHub.png)
 
+
+## Building
+
+This project uses a single C++ program that implements both the mutex and
+lock‑free versions of the linked list.  Compile it with `g++`:
+
+```bash
+g++ -std=c++17 -O2 concurrentLinkedList.cpp -o list
+```
+
+You can also build the C++ benchmark driver that automatically runs several
+thread counts:
+
+```bash
+g++ -std=c++17 -O2 run_lists.cpp -o run_lists
+```
+
+## Running
+
+Run the list program directly by specifying the implementation (either
+`mutex` or `lockfree`) and the number of threads to use:
+
+```bash
+./list mutex 4
+./list lockfree 4
+```
+
+To execute the benchmark across multiple thread counts, use the Python helper
+script or the compiled C++ driver:
+
+```bash
+python3 run_lists.py --max_threads 64
+# or
+./run_lists --max_threads 64
+```
+
 <p align="right"><a href="#readme-top">back to top</a></p>
