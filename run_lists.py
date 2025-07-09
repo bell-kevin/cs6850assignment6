@@ -7,12 +7,18 @@ import argparse
 
 
 def compile_programs():
-    subprocess.run(["g++", "-std=c++17", "-O2", "concurrentLinkedListMutex.cpp", "-o", "list_mutex"], check=True)
-    subprocess.run(["g++", "-std=c++17", "-O2", "concurrentLinkedListLockFree.cpp", "-o", "list_lockfree"], check=True)
+    subprocess.run([
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "concurrentLinkedList.cpp",
+        "-o",
+        "list",
+    ], check=True)
 
 
-def run_program(prog: str, threads: int) -> float:
-    result = subprocess.run([f"./{prog}", str(threads)], capture_output=True, text=True)
+def run_program(mode: str, threads: int) -> float:
+    result = subprocess.run(["./list", mode, str(threads)], capture_output=True, text=True)
     print(result.stdout, end="")
     match = re.search(r"Elapsed.*: ([0-9.]+)s", result.stdout)
     return float(match.group(1)) if match else float('nan')
@@ -32,14 +38,14 @@ def main():
 
     mutex_times = []
     for i in thread_counts:
-        print(f"Running list_mutex with {i} threads")
-        t = run_program("list_mutex", i)
+        print(f"Running list mutex with {i} threads")
+        t = run_program("mutex", i)
         mutex_times.append((i, t))
 
     lockfree_times = []
     for i in thread_counts:
-        print(f"Running list_lockfree with {i} threads")
-        t = run_program("list_lockfree", i)
+        print(f"Running list lockfree with {i} threads")
+        t = run_program("lockfree", i)
         lockfree_times.append((i, t))
 
     print("\nSummary (threads : seconds):")
