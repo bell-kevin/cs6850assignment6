@@ -23,7 +23,7 @@ Concurrent data structures are a cornerstone of modern multi-threaded applicatio
 Both implementations process a total of 100{,}000 list operations (10\% insert, 10\% remove, 80\% contains) distributed evenly among threads. Each version is compiled with \texttt{-std=c++17 -O2} and measured on a high-performance server. Wall-clock time is recorded for thread counts of 1, 2, 4, 8, 16, 32, and 64.
 
 \section{Results}
-Table~\ref{tab:results} summarizes the observed run times.
+Table 1 summarizes the observed run times.
 
 \begin{table}[h!]
   \centering
